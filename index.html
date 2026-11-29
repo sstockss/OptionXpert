@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* Base styles with Mesmerizing Obsidian, Emerald & Gold Palette (Matched with INDEX.html) */
+        /* Base styles with Mesmerizing Obsidian, Emerald & Gold Palette */
         :root {
             --bg-obsidian: #070b14;
             --card-bg: rgba(17, 25, 40, 0.85);
@@ -144,7 +144,7 @@
             color: var(--gold-light);
         }
 
-        /* ATTRACTIVE BUTTONS BAR (2 TABS + EXTERNAL PAGE LINKS) */
+        /* ATTRACTIVE BUTTONS BAR */
         .nav-buttons-bar {
             display: flex;
             flex-wrap: wrap;
@@ -188,7 +188,6 @@
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
         }
 
-        /* Active Tab Button Style (Option Chain & Forcst) */
         .nav-action-btn.active {
             background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
             color: #070b14;
@@ -202,7 +201,6 @@
             color: #070b14;
         }
 
-        /* External HTML Link Button Accent */
         .nav-link-btn {
             border-color: rgba(16, 185, 129, 0.28);
             background: rgba(16, 185, 129, 0.07);
@@ -300,7 +298,7 @@
             font-weight: 500;
             outline: none;
             transition: border-color 0.25s, box-shadow 0.25s;
-            min-width: 170px;
+            min-width: 175px;
         }
 
         select:focus, input[type="text"]:focus {
@@ -514,9 +512,7 @@
             font-size: 0.85rem;
         }
 
-        /* =====================================================================
-           MOBILE APP STYLE BOTTOM NAVIGATION MENU
-           ===================================================================== */
+        /* MOBILE APP STYLE BOTTOM NAVIGATION MENU */
         #mobile-bottom-nav {
             display: none;
             position: fixed;
@@ -577,7 +573,7 @@
         /* RESPONSIVE MOBILE ADJUSTMENTS */
         @media (max-width: 768px) {
             body {
-                padding-bottom: 74px; /* Space for fixed mobile bottom menu */
+                padding-bottom: 74px;
             }
 
             .container {
@@ -588,7 +584,6 @@
                 font-size: 1.05rem;
             }
 
-            /* Top button bar horizontal scroll on mobile for sleek app look */
             .nav-buttons-bar {
                 flex-wrap: nowrap;
                 overflow-x: auto;
@@ -655,22 +650,16 @@
 </header>
 
 <div class="container">
-    <!-- TOP NAVIGATION BUTTONS:
-         1. Option Chain (Tab)
-         2. Forcst (Tab)
-         3. Other Buttons -> Direct Links to Separate HTML Pages -->
+    <!-- TOP NAVIGATION BUTTONS -->
     <div class="nav-buttons-bar" role="navigation" aria-label="Dashboard Sections">
-        <!-- TAB BUTTON 1: Option Chain -->
         <button type="button" class="nav-action-btn active" id="btnTabOptionChain" onclick="switchTab('optionChainTab', this, 'bottomNavOptionChain')">
             <i class="fas fa-table"></i> Option Chain
         </button>
 
-        <!-- TAB BUTTON 2: Forcst -->
         <button type="button" class="nav-action-btn" id="btnTabForcst" onclick="switchTab('forcstTab', this, 'bottomNavForcst')">
             <i class="fas fa-chart-line"></i> Forcst
         </button>
 
-        <!-- EXTERNAL HTML PAGE LINKS (तुम्ही येथे तुमच्या नवीन HTML फाईल्सचे नाव बदलू शकता) -->
         <a href="core-analytics.html" class="nav-action-btn nav-link-btn">
             <i class="fas fa-layer-group"></i> Core Analytics <i class="fas fa-external-link-alt ext-icon"></i>
         </a>
@@ -686,7 +675,7 @@
     </div>
 
     <!-- =====================================================================
-         TAB 1: OPTION CHAIN (GITHUB AUTO-FETCH + GOOGLE SHEET SPOT PRICE READY)
+         TAB 1: OPTION CHAIN
          ===================================================================== -->
     <div id="optionChainTab" class="tab-content active">
         <div class="card">
@@ -703,16 +692,15 @@
                         </select>
                     </div>
 
-                    <!-- FILTER 2: EXPIRY SELECTION -->
+                    <!-- FILTER 2: EXPIRY DATE FOLDER SELECTION (DYNAMIC FROM GITHUB) -->
                     <div class="filter-group">
-                        <label for="expirySelect"><i class="fas fa-clock"></i> Expiry निवडा</label>
+                        <label for="expirySelect"><i class="fas fa-clock"></i> Expiry दिनांक निवडा</label>
                         <select id="expirySelect">
-                            <option value="WEEKLY" selected>Weekly Expiry</option>
-                            <option value="MONTHLY">Monthly Expiry</option>
+                            <option value="">Loading Expiries...</option>
                         </select>
                     </div>
 
-                    <!-- SPOT / STRIKE PRICE INPUT (GOOGLE SHEET READY + MANUAL FALLBACK) -->
+                    <!-- SPOT / STRIKE PRICE INPUT -->
                     <div class="filter-group">
                         <label for="marketPriceInput">
                             <i class="fas fa-crosshairs"></i> Spot / Strike Price 
@@ -790,7 +778,7 @@
     </div>
 
     <!-- =====================================================================
-         TAB 2: FORCST (MULTI-DATE BACKEND FORECAST & TREND PROJECTION)
+         TAB 2: FORCST
          ===================================================================== -->
     <div id="forcstTab" class="tab-content">
         <div class="forecast-banner">
@@ -810,7 +798,6 @@
             </div>
         </div>
 
-        <!-- KEY FORECAST METRICS -->
         <div class="metrics-grid">
             <div class="metric-card">
                 <h3>LATEST OI PCR</h3>
@@ -830,7 +817,6 @@
             </div>
         </div>
 
-        <!-- DATE-WISE TREND TABLE FOR FORECAST -->
         <div class="card">
             <h3 style="color: var(--gold-light); margin-bottom: 12px; font-size: 1.1rem;">
                 <i class="fas fa-history"></i> ऐतिहासिक तारखांचा तुलनात्मक कल (Date-Wise Backend Data Summary)
@@ -839,7 +825,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <th class="th-strike" style="text-align: center;">DATE (DD-MM-YYYY)</th>
+                            <th class="th-strike" style="text-align: center;">DATE (DD.MM.YYYY)</th>
                             <th class="th-call" style="text-align: right;">TOTAL CALL OI</th>
                             <th class="th-put" style="text-align: right;">TOTAL PUT OI</th>
                             <th class="th-strike" style="text-align: center;">OI PCR</th>
@@ -859,9 +845,7 @@
     </div>
 </div>
 
-<!-- =====================================================================
-     MOBILE APP STYLE BOTTOM NAVIGATION BAR
-     ===================================================================== -->
+<!-- MOBILE APP STYLE BOTTOM NAVIGATION BAR -->
 <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
     <button type="button" class="bottom-nav-item active" id="bottomNavOptionChain" onclick="switchTab('optionChainTab', document.getElementById('btnTabOptionChain'), 'bottomNavOptionChain')">
         <i class="fas fa-table"></i>
@@ -899,8 +883,8 @@
      * =========================================================================
      */
     const GITHUB_CONFIG = {
-        owner: 'sstockss',          // तुमचे GitHub Username येथे टाका
-        repo: 'sstockss.github.io', // तुमचे GitHub Repository नाव येथे टाका
+        owner: 'sstockss',          // तुमचे GitHub Username येथे तपासा
+        repo: 'sstockss.github.io', // तुमचे GitHub Repository नाव येथे तपासा
         branch: 'main'              // तुमची मुख्य ब्रांच (main किंवा master)
     };
 
@@ -920,19 +904,15 @@
     /**
      * =========================================================================
      * 2. GOOGLE SHEET CONFIGURATION FOR SPOT / STRIKE PRICE IMPORT
-     * भविष्यात तुमची Google Sheet तयार झाल्यावर:
-     * File -> Share -> Publish to web -> CSV निवडा आणि मिळालेली लिंक खाली पेस्ट करा.
-     * शीटमध्ये A कॉलममध्ये Index नाव (NIFTY, BANKNIFTY, FINNIFTY, SENSEX)
-     * आणि B कॉलममध्ये Spot/Strike Price ठेवा.
      * =========================================================================
      */
     const GOOGLE_SHEET_CONFIG = {
-        enabled: false, // Google Sheet तयार झाल्यावर हे true करा
-        csvUrl: ''      // तुमची Published Google Sheet CSV लिंक येथे पेस्ट करा
+        enabled: false,
+        csvUrl: ''
     };
 
-    let rawParsedRows = [];      // फक्त सर्वात अलीकडच्या (Latest Date) फाईलचा डेटा
-    let allFilesDataStore = [];  // सर्व तारखांच्या फाईल्सचा डेटा (बॅकएंड व Forcst साठी)
+    let rawParsedRows = [];      // सर्वात अलीकडच्या (Latest Date) फाईलचा डेटा
+    let allFilesDataStore = [];  // सर्व तारखांच्या फाईल्सचा डेटा
 
     // UI Elements
     const indexSelect = document.getElementById('indexSelect');
@@ -947,7 +927,7 @@
     const gsheetStatusTag = document.getElementById('gsheetStatusTag');
 
     /**
-     * Tab Switcher (फक्त Option Chain आणि Forcst साठी)
+     * Tab Switcher
      */
     function switchTab(tabId, topBtnElement, bottomNavId) {
         document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -962,7 +942,7 @@
     }
 
     /**
-     * Google Sheet मधून Spot / Strike Price इम्पोर्ट करण्याचे फंक्शन
+     * Google Sheet मधून Spot / Strike Price इम्पोर्ट करणे
      */
     async function fetchSpotPriceFromGoogleSheet() {
         if (!GOOGLE_SHEET_CONFIG.enabled || !GOOGLE_SHEET_CONFIG.csvUrl) {
@@ -1000,65 +980,155 @@
     }
 
     /**
-     * DD-MM-YYYY फॉरमॅटमधील फाईल नावावरून तारीख काढून Timestamp मिळवणे
+     * DD.MM.YYYY किंवा DD-MM-YYYY फॉरमॅटमधील फोल्डर किंवा फाईल नावावरून तारीख काढणे
+     * उदा. "08.12.2026" किंवा "NIFTY_27.11.2026.csv"
      */
-    function parseDateFromFilename(filename) {
-        const match = filename.match(/(\d{2})-(\d{2})-(\d{4})/);
+    function parseDateFromString(str) {
+        const match = str.match(/(\d{2})[.\-_](\d{2})[.\-_](\d{4})/);
         if (match) {
             const day = parseInt(match[1], 10);
             const month = parseInt(match[2], 10) - 1;
             const year = parseInt(match[3], 10);
             return {
-                dateStr: `${match[1]}-${match[2]}-${match[3]}`,
+                dateStr: `${match[1]}.${match[2]}.${match[3]}`,
                 timestamp: new Date(year, month, day).getTime()
             };
         }
-        return { dateStr: filename.replace(/\.csv$/i, ''), timestamp: 0 };
+        return { dateStr: str.replace(/\.csv$/i, ''), timestamp: 0 };
     }
 
     /**
-     * GitHub Repository मधील निवडलेल्या Index/Expiry फोल्डरमधील सर्व CSV फाईल्स लोड करणे
+     * पाऊल १: निवडलेल्या Index फोल्डरमधील (उदा. NIFTY) सर्व Expiry फोल्डर्स (उदा. 08.12.2026) शोधणे
+     */
+    async function loadExpiryFoldersForIndex() {
+        const selectedIndex = indexSelect.value; // उदा. NIFTY
+        dynamicHeaderTitle.textContent = `${selectedIndex} Option Chain & Analytics`;
+        activeFileDisplay.innerHTML = `<span class="spinner"></span> ${selectedIndex} फोल्डर तपासत आहे...`;
+        expirySelect.innerHTML = `<option value="">Loading Expiries...</option>`;
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="21" class="empty-state">
+                    <span class="spinner"></span> GitHub मधील <b>${selectedIndex}</b> फोल्डरमधील Expiry दिनांक शोधत आहे...
+                </td>
+            </tr>
+        `;
+
+        const indexApiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${selectedIndex}?ref=${GITHUB_CONFIG.branch}`;
+
+        try {
+            const res = await fetch(indexApiUrl);
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}: ${selectedIndex} फोल्डर सापडले नाही.`);
+            }
+
+            const items = await res.json();
+            if (!Array.isArray(items)) {
+                throw new Error('अवैध फोल्डर रचना');
+            }
+
+            // फक्त Sub-folders (dir) फिल्टर करणे (उदा. "08.12.2026")
+            const subFolders = items.filter(item => item.type === 'dir');
+
+            if (subFolders.length === 0) {
+                // जर थेट Index फोल्डरमध्येच CSV फाईल्स असतील तर त्या हाताळणे
+                const directCsvs = items.filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.csv'));
+                if (directCsvs.length > 0) {
+                    expirySelect.innerHTML = `<option value="__ROOT__">Direct (${selectedIndex})</option>`;
+                    await loadGitHubData();
+                    return;
+                }
+
+                expirySelect.innerHTML = `<option value="">No Expiry Folder</option>`;
+                activeFileDisplay.innerHTML = `<i class="fas fa-exclamation-triangle"></i> No Folders Found`;
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="21" class="empty-state">
+                            <b>${selectedIndex}</b> या फोल्डरमध्ये कोणतेही Expiry फोल्डर (उदा. <code>08.12.2026</code>) सापडले नाही.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // Expiry फोल्डर्सना तारखेनुसार चढत्या क्रमाने सॉर्ट करणे (जुन्यापासून नवीन / अलीकडच्या एक्सपायरीकडे)
+            subFolders.sort((a, b) => {
+                const dateA = parseDateFromString(a.name);
+                const dateB = parseDateFromString(b.name);
+                if (dateA.timestamp !== dateB.timestamp) {
+                    return dateA.timestamp - dateB.timestamp;
+                }
+                return a.name.localeCompare(b.name, undefined, { numeric: true });
+            });
+
+            // Expiry Select Dropdown भरणे
+            expirySelect.innerHTML = '';
+            subFolders.forEach(folder => {
+                const opt = document.createElement('option');
+                opt.value = folder.name; // जसे की "08.12.2026"
+                opt.textContent = folder.name;
+                expirySelect.appendChild(opt);
+            });
+
+            // सर्वात अलीकडचा/शेवटचा Expiry फोल्डर बाय-डिफॉल्ट निवडणे
+            expirySelect.selectedIndex = subFolders.length - 1;
+
+            // निवडलेल्या Expiry फोल्डरमधील CSV फाईल्स लोड करणे
+            await loadGitHubData();
+
+        } catch (err) {
+            console.error('Error fetching expiry folders:', err);
+            expirySelect.innerHTML = `<option value="">Error</option>`;
+            activeFileDisplay.innerHTML = `<i class="fas fa-times-circle"></i> Repo/Folder Error`;
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="21" class="empty-state">
+                        GitHub वरून <b>${selectedIndex}</b> फोल्डर लोड करताना त्रुटी आली.<br>
+                        <small style="color: var(--gold-light);">कृपया खात्री करा की GitHub Repo (<code>${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}</code>) Public आहे आणि ब्रांच <code>${GITHUB_CONFIG.branch}</code> बरोबर आहे.</small>
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    /**
+     * पाऊल २: निवडलेल्या Index/ExpiryFolder (उदा. NIFTY/08.12.2026) मधील सर्व CSV फाईल्स लोड करणे
      */
     async function loadGitHubData() {
-        const selectedIndex = indexSelect.value;   // BANKNIFTY, FINNIFTY, NIFTY, SENSEX
-        const selectedExpiry = expirySelect.value; // WEEKLY किंवा MONTHLY
+        const selectedIndex = indexSelect.value;   // उदा. NIFTY
+        const selectedExpiry = expirySelect.value; // उदा. 08.12.2026
 
-        dynamicHeaderTitle.textContent = `${selectedIndex} (${selectedExpiry}) Option Chain & Analytics`;
-        activeFileDisplay.innerHTML = `<span class="spinner"></span> ${selectedIndex}/${selectedExpiry} शोधत आहे...`;
+        if (!selectedExpiry) return;
+
+        const targetFolderPath = (selectedExpiry === '__ROOT__') 
+            ? `${selectedIndex}` 
+            : `${selectedIndex}/${selectedExpiry}`;
+
+        dynamicHeaderTitle.textContent = `${selectedIndex} (${selectedExpiry === '__ROOT__' ? 'All' : selectedExpiry}) Option Chain & Analytics`;
+        activeFileDisplay.innerHTML = `<span class="spinner"></span> ${targetFolderPath} लोड होत आहे...`;
         latestDateBadge.innerHTML = `<i class="far fa-calendar-alt"></i> Latest Date: Loading...`;
 
         tableBody.innerHTML = `
             <tr>
                 <td colspan="21" class="empty-state">
-                    <span class="spinner"></span> GitHub मधील <b>${selectedIndex}/${selectedExpiry}</b> फोल्डरमधून CSV फाईल्स लोड होत आहेत...
+                    <span class="spinner"></span> GitHub मधील <b>${targetFolderPath}</b> फोल्डरमधून CSV फाईल्स लोड होत आहेत...
                 </td>
             </tr>
         `;
 
-        const candidatePaths = [
-            `${selectedIndex}/${selectedExpiry}`,
-            `${selectedIndex}/${selectedExpiry.charAt(0) + selectedExpiry.slice(1).toLowerCase()}`,
-            `${selectedIndex}/${selectedExpiry.toLowerCase()}`
-        ];
+        const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${encodeURI(targetFolderPath)}?ref=${GITHUB_CONFIG.branch}`;
 
         let csvFilesList = [];
-        let resolvedFolderPath = '';
-
-        for (const folderPath of candidatePaths) {
-            const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${folderPath}?ref=${GITHUB_CONFIG.branch}`;
-            try {
-                const res = await fetch(apiUrl);
-                if (res.ok) {
-                    const items = await res.json();
-                    if (Array.isArray(items)) {
-                        csvFilesList = items.filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.csv'));
-                        resolvedFolderPath = folderPath;
-                        break;
-                    }
+        try {
+            const res = await fetch(apiUrl);
+            if (res.ok) {
+                const items = await res.json();
+                if (Array.isArray(items)) {
+                    csvFilesList = items.filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.csv'));
                 }
-            } catch (e) {
-                console.warn(`Folder check failed for ${folderPath}:`, e);
             }
+        } catch (e) {
+            console.warn(`Folder check failed for ${targetFolderPath}:`, e);
         }
 
         if (csvFilesList.length === 0) {
@@ -1067,8 +1137,8 @@
             tableBody.innerHTML = `
                 <tr>
                     <td colspan="21" class="empty-state">
-                        <b>${selectedIndex}/${selectedExpiry}</b> या फोल्डरमध्ये CSV फाईल्स सापडल्या नाहीत.<br>
-                        <small style="color: var(--gold-light);">कृपया तुमच्या GitHub रिपॉझिटरीमध्ये <code>${selectedIndex}/${selectedExpiry}/DD-MM-YYYY.csv</code> या रचनेत फाईल्स असल्याची खात्री करा.</small>
+                        <b>${targetFolderPath}</b> या फोल्डरमध्ये कोणतीही CSV फाईल सापडली नाही.<br>
+                        <small style="color: var(--gold-light);">कृपया <code>${targetFolderPath}/${selectedIndex}_DD.MM.YYYY.csv</code> या नावाने फाईल अपलोड असल्याची खात्री करा.</small>
                     </td>
                 </tr>
             `;
@@ -1077,10 +1147,10 @@
             return;
         }
 
-        // DD-MM-YYYY तारखेनुसार चढत्या क्रमाने सॉर्ट करणे (Oldest -> Latest)
+        // फाईल नावातील तारखेनुसार (उदा. NIFTY_27.11.2026.csv) चढत्या क्रमाने सॉर्ट करणे
         csvFilesList.sort((a, b) => {
-            const dateA = parseDateFromFilename(a.name);
-            const dateB = parseDateFromFilename(b.name);
+            const dateA = parseDateFromString(a.name);
+            const dateB = parseDateFromString(b.name);
             if (dateA.timestamp !== dateB.timestamp) {
                 return dateA.timestamp - dateB.timestamp;
             }
@@ -1091,12 +1161,15 @@
 
         await Promise.all(csvFilesList.map(async (fileMeta, idx) => {
             try {
-                const fetchUrl = fileMeta.download_url || `${resolvedFolderPath}/${fileMeta.name}`;
+                // Raw GitHub URL वापरणे जेणेकरून CORS किंवा API लिमिटचा अडथळा येणार नाही
+                const rawFallbackUrl = `https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${encodeURI(targetFolderPath)}/${encodeURIComponent(fileMeta.name)}`;
+                const fetchUrl = fileMeta.download_url || rawFallbackUrl;
+
                 const response = await fetch(fetchUrl);
                 if (!response.ok) return;
                 const text = await response.text();
                 const parsedRows = parseCSVRows(text);
-                const dateInfo = parseDateFromFilename(fileMeta.name);
+                const dateInfo = parseDateFromString(fileMeta.name);
 
                 if (parsedRows.length > 0) {
                     allFilesDataStore.push({
@@ -1115,7 +1188,7 @@
 
         if (allFilesDataStore.length === 0) {
             activeFileDisplay.innerHTML = `<i class="fas fa-times-circle"></i> Invalid CSV Format`;
-            tableBody.innerHTML = `<tr><td colspan="21" class="empty-state">CSV फाईल्समधून वैध ऑप्शन चेन डेटा वाचता आला नाही.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="21" class="empty-state">CSV फाईल्समधून वैध ऑप्शन चेन डेटा वाचता आला नाही. कृपया CSV कॉलम फॉरमॅट तपासा.</td></tr>`;
             return;
         }
 
@@ -1123,10 +1196,10 @@
         const latestFileObj = allFilesDataStore[allFilesDataStore.length - 1];
         rawParsedRows = [...latestFileObj.rows].sort((a, b) => a.strike - b.strike);
 
-        latestDateBadge.innerHTML = `<i class="far fa-calendar-check"></i> Latest Date: ${latestFileObj.dateLabel}`;
-        activeFileDisplay.innerHTML = `<i class="fas fa-check-circle"></i> Backend Synced: ${allFilesDataStore.length} File(s)`;
+        latestDateBadge.innerHTML = `<i class="far fa-calendar-check"></i> File: ${latestFileObj.fileName} (${latestFileObj.dateLabel})`;
+        activeFileDisplay.innerHTML = `<i class="fas fa-check-circle"></i> Synced: ${allFilesDataStore.length} File(s)`;
 
-        // सर्व डेटा localStorage मध्येही सेव्ह करणे जेणेकरून इतर HTML पेजवरही वापरता येईल
+        // सर्व डेटा localStorage मध्ये सेव्ह करणे
         try {
             localStorage.setItem('sstockss_active_index', selectedIndex);
             localStorage.setItem('sstockss_active_expiry', selectedExpiry);
@@ -1139,7 +1212,7 @@
         updateForecastData();
     }
 
-    // CSV Parser
+    // CSV Line Parser
     function parseCSVLines(text) {
         const lines = text.split(/\r\n|\n/);
         const result = [];
@@ -1166,52 +1239,58 @@
         return result;
     }
 
+    // NSE Option Chain CSV Row Parser (पहिल्या कॉलममध्ये रिकामा कॉलम असो वा नसो, दोन्ही फॉरमॅट सपोर्ट करतो)
     function parseCSVRows(text) {
         const rows = parseCSVLines(text);
         if (rows.length < 3) return [];
 
         let parsedList = [];
-        for (let r = 2; r < rows.length; r++) {
+        for (let r = 1; r < rows.length; r++) {
             const row = rows[r];
-            if (!row || row.length < 22) continue;
+            if (!row || row.length < 21) continue;
 
-            let strikeVal = parseFloat((row[11] || '').replace(/,/g, ''));
-            if (isNaN(strikeVal)) {
-                for (let colIdx of [11, 0, 1, 10, 12]) {
-                    let parsed = parseFloat((row[colIdx] || '').replace(/,/g, ''));
-                    if (!isNaN(parsed) && parsed > 1000) {
-                        strikeVal = parsed;
-                        break;
-                    }
-                }
+            // जर CSV मध्ये सुरुवातीला रिकामा कॉलम असेल तर स्ट्राइक Index 11 वर असतो, नसेल तर Index 10 वर असतो
+            let offset = 0;
+            let strikeAt11 = parseFloat((row[11] || '').replace(/,/g, ''));
+            let strikeAt10 = parseFloat((row[10] || '').replace(/,/g, ''));
+
+            let strikeVal = NaN;
+            if (!isNaN(strikeAt11) && strikeAt11 > 500) {
+                strikeVal = strikeAt11;
+                offset = 0;
+            } else if (!isNaN(strikeAt10) && strikeAt10 > 500 && row.length === 21) {
+                strikeVal = strikeAt10;
+                offset = -1;
+            } else {
+                continue;
             }
 
             if (isNaN(strikeVal) || strikeVal === 0) continue;
 
             parsedList.push({
-                call_oi: row[1] || '-',
-                call_chng_oi: row[2] || '-',
-                call_volume: row[3] || '-',
-                call_iv: row[4] || '-',
-                call_ltp: row[5] || '-',
-                call_chng: row[6] || '-',
-                call_bid_qty: row[7] || '-',
-                call_bid: row[8] || '-',
-                call_ask: row[9] || '-',
-                call_ask_qty: row[10] || '-',
+                call_oi: row[1 + offset] || '-',
+                call_chng_oi: row[2 + offset] || '-',
+                call_volume: row[3 + offset] || '-',
+                call_iv: row[4 + offset] || '-',
+                call_ltp: row[5 + offset] || '-',
+                call_chng: row[6 + offset] || '-',
+                call_bid_qty: row[7 + offset] || '-',
+                call_bid: row[8 + offset] || '-',
+                call_ask: row[9 + offset] || '-',
+                call_ask_qty: row[10 + offset] || '-',
 
                 strike: strikeVal,
 
-                put_bid_qty: row[12] || '-',
-                put_bid: row[13] || '-',
-                put_ask: row[14] || '-',
-                put_ask_qty: row[15] || '-',
-                put_chng: row[16] || '-',
-                put_ltp: row[17] || '-',
-                put_iv: row[18] || '-',
-                put_volume: row[19] || '-',
-                put_chng_oi: row[20] || '-',
-                put_oi: row[21] || '-'
+                put_bid_qty: row[12 + offset] || '-',
+                put_bid: row[13 + offset] || '-',
+                put_ask: row[14 + offset] || '-',
+                put_ask_qty: row[15 + offset] || '-',
+                put_chng: row[16 + offset] || '-',
+                put_ltp: row[17 + offset] || '-',
+                put_iv: row[18 + offset] || '-',
+                put_volume: row[19 + offset] || '-',
+                put_chng_oi: row[20 + offset] || '-',
+                put_oi: row[21 + offset] || '-'
             });
         }
         return parsedList;
@@ -1307,7 +1386,7 @@
     }
 
     /**
-     * FORCST TAB CALCULATION (बॅकएंडला प्रोसेस केलेल्या सर्व तारखांच्या डेटावरून)
+     * FORCST TAB CALCULATION
      */
     function updateForecastData() {
         if (allFilesDataStore.length === 0) return;
@@ -1419,14 +1498,14 @@
     // Event Listeners
     indexSelect.addEventListener('change', () => {
         fetchSpotPriceFromGoogleSheet();
-        loadGitHubData();
+        loadExpiryFoldersForIndex();
     });
 
     expirySelect.addEventListener('change', loadGitHubData);
 
     refreshAllBtn.addEventListener('click', () => {
         fetchSpotPriceFromGoogleSheet();
-        loadGitHubData();
+        loadExpiryFoldersForIndex();
     });
 
     strikeFilterSelect.addEventListener('change', renderTable);
@@ -1439,7 +1518,7 @@
     // Initial Load
     window.addEventListener('DOMContentLoaded', () => {
         fetchSpotPriceFromGoogleSheet();
-        loadGitHubData();
+        loadExpiryFoldersForIndex();
     });
 </script>
 
