@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}">
+
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{SEO_TITLE}}">
+  <meta property="og:description" content="{{SEO_DESCRIPTION}}">
+  <meta property="og:image" content="{{FEATURED_IMAGE}}">
+  <meta property="og:url" content="{{CANONICAL_URL}}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{SEO_TITLE}}">
+  <meta name="twitter:description" content="{{SEO_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{FEATURED_IMAGE}}">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      background: #f5f7fa;
+      color: #222;
+    }
+
+    .site-header {
+      background: #10243e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .article-title {
+      font-size: 2rem;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    .article-meta {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .featured-image {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .article-content h2 {
+      margin-top: 35px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+
+    .article-content h3 {
+      margin-top: 25px;
+    }
+
+    .article-content img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .toc {
+      background: #f0f5ff;
+      border: 1px solid #d8e5ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+    }
+
+    .toc-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .toc ul {
+      padding-left: 20px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: #1357a6;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    .article-footer {
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+      padding-top: 20px;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 10px;
+        padding: 16px;
+      }
+
+      .article-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <h1>SstocksS</h1>
+    <p>Learn. Analyze. Invest.</p>
+  </header>
+
+  <main class="container">
+
+    <article>
+
+      <h1 class="article-title">{{ARTICLE_TITLE}}</h1>
+
+      <div class="article-meta">
+        <span>Author: {{AUTHOR}}</span>
+        <br>
+        <span>Published: {{PUBLISHED_DATE}}</span>
+        <br>
+        <span>Updated: {{UPDATED_DATE}}</span>
+      </div>
+
+      <img
+        class="featured-image"
+        src="{{FEATURED_IMAGE}}"
+        alt="{{FEATURED_IMAGE_ALT}}"
+      >
+
+      <nav class="toc" id="toc">
+        <div class="toc-title">Table of Contents</div>
+        <div id="toc-list"></div>
+      </nav>
+
+      <div class="article-content" id="article-content">
+        {{ARTICLE_CONTENT}}
+      </div>
+
+      <div class="article-footer">
+        <p>Published by SstocksS</p>
+      </div>
+
+    </article>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const article = document.getElementById("article-content");
+      const tocList = document.getElementById("toc-list");
+      const tocBox = document.getElementById("toc");
+
+      const headings = article.querySelectorAll("h2");
+
+      if (headings.length === 0) {
+        tocBox.style.display = "none";
+        return;
+      }
+
+      const ul = document.createElement("ul");
+
+      headings.forEach(function (heading, index) {
+
+        if (!heading.id) {
+          heading.id = "section-" + (index + 1);
+        }
+
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+
+        a.href = "#" + heading.id;
+        a.textContent = heading.textContent;
+
+        li.appendChild(a);
+        ul.appendChild(li);
+
+      });
+
+      tocList.appendChild(ul);
+
+    });
+  </script>
+
+</body>
+</html>
