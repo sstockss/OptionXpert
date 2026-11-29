@@ -7,12 +7,18 @@ const marked = require("marked");
 const ARTICLES_DIR = path.join(__dirname, "articles");
 const TEMPLATE_FILE = path.join(__dirname, "article-template.html");
 const OUTPUT_DIR = path.join(__dirname, "dist");
+const IMAGE_DIR = path.join(__dirname, "Image");
+
+// Testing repository base URL
+const SITE_BASE_URL =
+  process.env.SITE_BASE_URL ||
+  "https://sstockss.github.io/OptionXpert/";
 
 function slugify(text) {
   return text
     .toLowerCase()
     .trim()
-    .replace(/[^\w\s-]/g, "")
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .replace(/\s+/g, "-");
 }
 
@@ -25,9 +31,15 @@ function buildArticle(file) {
   const articleHTML = marked.parse(content);
 
   const slug = data.slug || slugify(data.title || file);
+
+  if (!slug || slug.includes("/") || slug.includes("\\") || slug.includes("..")) {
+    throw new Error(`Invalid article slug: ${slug}`);
+  }
+
   const outputFile = path.join(OUTPUT_DIR, `${slug}.html`);
 
-  let html = template;
+  const baseURL = (data.site_url || SITE_BASE_URL).replace(/\/+$/, "");
+  const canonicalURL = `${baseURL}/${slug}.html`;
 
   const replacements = {
     "{{SEO_TITLE}}": data.seo_title || data.title || "",
@@ -40,8 +52,10 @@ function buildArticle(file) {
     "{{PUBLISHED_DATE}}": data.published || "",
     "{{UPDATED_DATE}}": data.updated || "",
     "{{ARTICLE_CONTENT}}": articleHTML,
-    "{{CANONICAL_URL}}": `https://www.sstockss.in/${slug}.html`
+    "{{CANONICAL_URL}}": canonicalURL
   };
+
+    let html = template;
 
   for (const [key, value] of Object.entries(replacements)) {
     html = html.replaceAll(key, value);
@@ -64,12 +78,35 @@ function main() {
     process.exit(1);
   }
 
+  // Clean previous build
+  if (fs.existsSync(OUTPUT_DIR)) {
+    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  }
+
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+  // Copy Image folder to dist if available
+  if (fs.existsSync(IMAGE_DIR)) {
+    fs.cpSync(IMAGE_DIR, path.join(OUTPUT_DIR, "Image"), {
+      recursive: true
+    });
+
+    console.log("Image folder copied to dist.");
+  }
+
   const files = fs.readdirSync(ARTICLES_DIR)
     .filter(file => file.endsWith(".md"));
+
+  if (files.length === 0) {
+    console.log("No Markdown articles found.");
+    return;
+  }
 
   for (const file of files) {
     buildArticle(file);
   }
+
+  console.log("Article build completed successfully.");
 }
 
 main();
